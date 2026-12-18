@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visitor-facing school content (details, programmes, testimonials, news, events) lives in `src/content/site.ts` and photos in `src/content/images.ts`; pages read from there and never hard-code such content. Why: the owner must be able to edit content in one place.
+- Site-specific building blocks live in `src/components/site/`; `src/components/ui/` stays generic shadcn.
+- Form validation schemas live in `src/lib/forms.schema.ts` and are shared by the form components and the server functions in `src/lib/forms.functions.ts`. Why: one set of rules for browser and server.
