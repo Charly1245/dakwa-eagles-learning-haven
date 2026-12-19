@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, CheckCircle2 } from "lucide-react";
 
@@ -5,18 +6,21 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
 import { HeroSlider } from "@/components/site/HeroSlider";
 import { Reveal } from "@/components/site/Reveal";
+import { PageError, PageMissing } from "@/components/site/RouteStates";
 import { GuidingCards, NewsCard, WhyChooseUs } from "@/components/site/Sections";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Button } from "@/components/ui/button";
-import { galleryItems, photos } from "@/content/images";
-import { about, newsPosts, programmes, school, upcomingEvents } from "@/content/site";
+import { photos } from "@/content/images";
+import { about, programmes, school } from "@/content/site";
+import { siteContentQuery } from "@/lib/content";
 
 const title = "Diligence Eagles International Academy | Raising Future Leaders in Dakwa, Abuja";
 const description =
   "Diligence Eagles International Academy, Dakwa, Abuja provides world-class education from Creche to Senior Secondary in a nurturing environment. Apply for admission today.";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteContentQuery),
   head: () => ({
     meta: [
       { title },
@@ -47,9 +51,12 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Index,
+  errorComponent: PageError,
+  notFoundComponent: PageMissing,
 });
 
 function Index() {
+  const { data: content } = useSuspenseQuery(siteContentQuery);
   return (
     <>
       <HeroSlider />
@@ -158,7 +165,7 @@ function Index() {
             </Button>
           </Reveal>
           <Reveal delay={100} className="mt-12">
-            <GalleryGrid items={galleryItems.slice(0, 6)} showFilters={false} />
+            <GalleryGrid items={content.gallery.slice(0, 6)} showFilters={false} />
           </Reveal>
         </div>
       </section>
@@ -175,7 +182,7 @@ function Index() {
           </Reveal>
           <div className="mt-14 grid gap-8 lg:grid-cols-[2fr_1fr]">
             <div className="grid gap-6 sm:grid-cols-2">
-              {newsPosts.slice(0, 2).map((post, i) => (
+              {content.news.slice(0, 2).map((post, i) => (
                 <Reveal key={post.slug} delay={i * 100} className="h-full">
                   <NewsCard post={post} />
                 </Reveal>
@@ -186,9 +193,12 @@ function Index() {
                 <h3 className="flex items-center gap-3 text-xl font-medium text-foreground">
                   <CalendarDays className="size-5 text-gold" aria-hidden /> Upcoming Events
                 </h3>
+                {content.events.length === 0 && (
+                  <p className="mt-5 text-sm text-muted-foreground">New dates will be announced soon.</p>
+                )}
                 <ul className="mt-5 divide-y divide-border">
-                  {upcomingEvents.map((event) => (
-                    <li key={event.title} className="py-4">
+                  {content.events.map((event) => (
+                    <li key={event.id} className="py-4">
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{event.when}</p>
                       <p className="mt-1 font-display text-lg leading-snug text-foreground">{event.title}</p>
                     </li>
@@ -203,7 +213,7 @@ function Index() {
         </div>
       </section>
 
-      <Testimonials />
+      <Testimonials items={content.testimonials} />
       <CtaBand />
     </>
   );

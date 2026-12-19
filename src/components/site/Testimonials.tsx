@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { testimonials } from "@/content/site";
+import type { Testimonial } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./Reveal";
@@ -10,17 +10,18 @@ import { SectionHeading } from "./SectionHeading";
 const control =
   "grid size-11 cursor-pointer place-items-center rounded-full border border-navy-foreground/25 text-navy-foreground transition-colors hover:border-gold hover:text-gold";
 
-export function Testimonials() {
-  const [index, setIndex] = useState(0);
+export function Testimonials({ items: testimonials }: { items: Testimonial[] }) {
+  const [rawIndex, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const count = testimonials.length;
+  const index = count ? rawIndex % count : 0;
 
   useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || count < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % count), 7000);
     return () => clearInterval(id);
   }, [playing, count]);
@@ -29,6 +30,8 @@ export function Testimonials() {
     setPlaying(false);
     setIndex((i) => (i + step + count) % count);
   };
+
+  if (count === 0) return null;
 
   return (
     <section aria-label="What parents say" className="relative overflow-hidden bg-navy py-20 sm:py-28">
@@ -46,7 +49,7 @@ export function Testimonials() {
           <div className="grid" aria-live={playing ? "off" : "polite"}>
             {testimonials.map((t, i) => (
               <figure
-                key={t.author}
+                key={t.id}
                 aria-hidden={i !== index}
                 className={cn(
                   "col-start-1 row-start-1 transition-all duration-700",

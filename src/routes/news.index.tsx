@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarDays } from "lucide-react";
 
@@ -6,14 +7,16 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { NewsCard } from "@/components/site/Sections";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { PageError, PageMissing } from "@/components/site/RouteStates";
 import { photos } from "@/content/images";
-import { newsPosts, upcomingEvents } from "@/content/site";
+import { siteContentQuery } from "@/lib/content";
 
 const title = "News & Events | Diligence Eagles International Academy";
 const description =
   "Upcoming events, school announcements and academic achievements from Diligence Eagles International Academy, Dakwa, Abuja.";
 
 export const Route = createFileRoute("/news/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteContentQuery),
   head: () => ({
     meta: [
       { title },
@@ -25,10 +28,14 @@ export const Route = createFileRoute("/news/")({
     ],
   }),
   component: NewsPage,
+  errorComponent: PageError,
+  notFoundComponent: PageMissing,
 });
 
 function NewsPage() {
-  const posts = [...newsPosts].sort((a, b) => b.date.localeCompare(a.date));
+  const { data: content } = useSuspenseQuery(siteContentQuery);
+  const posts = content.news;
+  const upcomingEvents = content.events;
 
   return (
     <>
@@ -44,9 +51,12 @@ function NewsPage() {
           <Reveal>
             <SectionHeading eyebrow="Upcoming Events" title="Dates for Your Diary" align="left" />
           </Reveal>
+          {upcomingEvents.length === 0 && (
+            <p className="mt-8 text-muted-foreground">New dates will be announced soon.</p>
+          )}
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {upcomingEvents.map((event, i) => (
-              <Reveal key={event.title} delay={i * 100} className="h-full">
+              <Reveal key={event.id} delay={i * 100} className="h-full">
                 <article className="flex h-full gap-5 rounded-2xl border border-border bg-card p-7 shadow-soft">
                   <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-primary text-gold">
                     <CalendarDays className="size-6" aria-hidden />
@@ -72,6 +82,7 @@ function NewsPage() {
               align="left"
             />
           </Reveal>
+          {posts.length === 0 && <p className="mt-8 text-muted-foreground">News will be posted here soon.</p>}
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post, i) => (
               <Reveal key={post.slug} delay={i * 100} className="h-full">

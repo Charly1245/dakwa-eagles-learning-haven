@@ -124,7 +124,12 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {school.name}. All rights reserved.
           </p>
-          <p>{school.location}</p>
+          <p className="flex items-center gap-4">
+            {school.location}
+            <Link to="/admin" className="underline-offset-4 hover:text-gold hover:underline">
+              Admin
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

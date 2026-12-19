@@ -1,14 +1,16 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 
 import { CtaBand } from "@/components/site/CtaBand";
 import { formatDate } from "@/components/site/Sections";
 import { Button } from "@/components/ui/button";
-import { newsPosts } from "@/content/site";
+import { siteContentQuery } from "@/lib/content";
 
 export const Route = createFileRoute("/news/$slug")({
-  loader: ({ params }) => {
-    const post = newsPosts.find((p) => p.slug === params.slug);
+  loader: async ({ params, context }) => {
+    const content = await context.queryClient.ensureQueryData(siteContentQuery);
+    const post = content.news.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
     return { slug: post.slug, title: post.title, excerpt: post.excerpt };
   },
@@ -74,7 +76,8 @@ function PostError({ error }: ErrorComponentProps) {
 
 function NewsPostPage() {
   const { slug } = Route.useLoaderData();
-  const post = newsPosts.find((p) => p.slug === slug);
+  const { data: content } = useSuspenseQuery(siteContentQuery);
+  const post = content.news.find((p) => p.slug === slug);
   if (!post) return <PostMissing />;
 
   return (
@@ -98,10 +101,8 @@ function NewsPostPage() {
             <img
               src={post.image.src}
               alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
               fetchPriority="high"
-              className="-mt-24 mb-12 max-h-[34rem] w-full rounded-3xl object-cover object-[center_30%] shadow-lift sm:-mt-32"
+              className="-mt-24 mb-12 aspect-[16/10] max-h-[34rem] w-full rounded-3xl object-cover object-[center_30%] shadow-lift sm:-mt-32"
             />
           )}
           <div className="space-y-6 text-lg leading-relaxed text-foreground/85">

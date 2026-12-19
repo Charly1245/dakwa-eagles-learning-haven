@@ -2,7 +2,8 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { galleryCategories, galleryItems, type GalleryItem } from "@/content/images";
+import { galleryCategories } from "@/content/images";
+import type { GalleryItem } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const lightboxButton =
@@ -10,15 +11,21 @@ const lightboxButton =
 
 /** Masonry photo wall with category filters and a full-screen viewer. */
 export function GalleryGrid({
-  items = galleryItems,
+  items,
   showFilters = true,
 }: {
-  items?: GalleryItem[];
+  items: GalleryItem[];
   showFilters?: boolean;
 }) {
   const [category, setCategory] = useState<string>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  // Only categories that have photos, in the school's preferred order.
+  const known: readonly string[] = galleryCategories;
+  const categories = [
+    ...known.filter((c) => items.some((i) => i.category === c)),
+    ...new Set(items.map((i) => i.category).filter((c) => !known.includes(c))),
+  ];
   const visible = category === "All" ? items : items.filter((i) => i.category === category);
   const current = openIndex === null ? undefined : visible[openIndex];
 
@@ -40,9 +47,12 @@ export function GalleryGrid({
 
   return (
     <div>
-      {showFilters && (
+      {items.length === 0 && (
+        <p className="rounded-2xl bg-background p-10 text-center text-muted-foreground">Photos are coming soon.</p>
+      )}
+      {showFilters && categories.length > 1 && (
         <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter photos">
-          {["All", ...galleryCategories].map((c) => (
+          {["All", ...categories].map((c) => (
             <button
               key={c}
               type="button"

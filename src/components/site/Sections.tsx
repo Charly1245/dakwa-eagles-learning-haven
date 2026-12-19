@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays } from "lucide-react";
 
-import { coreValues, guidingStatements, whyChooseUs, type NewsPost } from "@/content/site";
+import { coreValues, guidingStatements, whyChooseUs } from "@/content/site";
+import type { NewsPost } from "@/lib/content";
 
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";

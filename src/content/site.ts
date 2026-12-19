@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // SCHOOL CONTENT
 // Everything visitors read on the website is kept in this one file so it is easy
-// to edit: school details, mission, programmes, testimonials, news and events.
+// to edit: school details, mission and programmes.
 // ─────────────────────────────────────────────────────────────────────────────
 import {
   Award,
@@ -251,111 +251,9 @@ export const admissions = {
   ],
 };
 
-// ── Testimonials (placeholders: replace with real words from your parents) ───
-export const testimonials: { quote: string; author: string; focus: string }[] = [
-  {
-    quote:
-      "My child's reading and confidence have grown so much. The school sets high standards and helps every pupil reach them.",
-    author: "Parent of a Primary pupil",
-    focus: "Academic excellence",
-  },
-  {
-    quote:
-      "The teachers are patient, dedicated and always willing to talk about my daughter's progress. They truly know her.",
-    author: "Parent of a Nursery pupil",
-    focus: "Teacher quality",
-  },
-  {
-    quote:
-      "Beyond the grades, I have seen my son become more disciplined, respectful and responsible at home.",
-    author: "Parent of a Junior Secondary student",
-    focus: "Child development",
-  },
-  {
-    quote:
-      "It is a safe and caring environment. I drop my children off each morning with complete peace of mind.",
-    author: "Parent of two pupils",
-    focus: "School environment",
-  },
-];
-
-// ── News & Events ────────────────────────────────────────────────────────────
-// To publish a new post, copy one of the blocks below, give it a new `slug`
-// (lowercase words joined by hyphens) and edit the text.
-export type NewsCategory = "Announcement" | "Academic Achievement" | "School Life";
-
-export type NewsPost = {
-  slug: string;
-  title: string;
-  category: NewsCategory;
-  date: string; // YYYY-MM-DD
-  excerpt: string;
-  body: string[];
-  image?: Photo;
-};
-
-export const newsPosts: NewsPost[] = [
-  {
-    slug: "admissions-now-open",
-    title: "Admissions Are Now Open",
-    category: "Announcement",
-    date: "2026-12-14",
-    excerpt:
-      "We are welcoming applications into Creche, Nursery, Primary and Secondary classes. Find out how to apply.",
-    body: [
-      "Diligence Eagles International Academy is pleased to announce that admission is open for new pupils into Creche, Nursery, Primary, Junior Secondary and Senior Secondary classes.",
-      "Parents and guardians can apply online through the Admissions page, call the school office or send us a WhatsApp message. We would be delighted to show you around and answer your questions.",
-    ],
-    image: photos.primaryGroup,
-  },
-  {
-    slug: "a-day-of-discovery-on-excursion",
-    title: "A Day of Discovery on Excursion",
-    category: "School Life",
-    date: "2026-11-24",
-    excerpt:
-      "Our pupils enjoyed a memorable day outdoors: climbing, exploring and meeting a very friendly horse.",
-    body: [
-      "Learning does not stop at the classroom door. Our pupils recently spent a wonderful day outdoors, exploring the park, climbing together and encouraging one another.",
-      "A highlight for many was meeting a gentle horse up close. Excursions like this build confidence, friendship and curiosity, and give our children stories to bring back to class.",
-    ],
-    image: photos.excursionHorse,
-  },
-  {
-    slug: "celebrating-diligence-in-learning",
-    title: "Celebrating Diligence in Learning",
-    category: "Academic Achievement",
-    date: "2026-11-10",
-    excerpt:
-      "This space will share our pupils' academic achievements and the hard work behind them.",
-    body: [
-      "At Diligence Eagles International Academy we believe that effort deserves to be noticed. This section of our website will be used to celebrate our pupils' academic achievements throughout the school year.",
-      "Check back soon for updates on our pupils' progress, projects and milestones.",
-    ],
-    image: photos.secondaryStudents,
-  },
-];
-
-export type SchoolEvent = { title: string; when: string; description: string };
-
-// Placeholder events: replace `when` with the real dates.
-export const upcomingEvents: SchoolEvent[] = [
-  {
-    title: "Open Day for Prospective Parents",
-    when: "Date to be announced",
-    description: "Tour the school, meet our teachers and learn about our programmes.",
-  },
-  {
-    title: "Inter-House Sports",
-    when: "Date to be announced",
-    description: "A day of friendly competition, teamwork and school spirit.",
-  },
-  {
-    title: "Cultural Day Celebration",
-    when: "Date to be announced",
-    description: "Pupils celebrate Nigeria's rich heritage through dress, food, song and dance.",
-  },
-];
+// Testimonials, news posts, upcoming events and gallery photos are added and removed
+// in the website's Admin area (link at the bottom of every page).
+export const newsCategories = ["Announcement", "Academic Achievement", "School Life"] as const;
 
 export const navLinks = [
   { to: "/", label: "Home" },

@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All visitor-facing school content (details, programmes, testimonials, news, events) lives in `src/content/site.ts` and photos in `src/content/images.ts`; pages read from there and never hard-code such content. Why: the owner must be able to edit content in one place.
+- Fixed school content (details, mission, programmes) lives in `src/content/site.ts` and fixed page photos in `src/content/images.ts`; pages never hard-code it.
+- Admin-managed content (gallery photos, news, events, testimonials) lives in Lovable Cloud tables and is read through the single `siteContentQuery` in `src/lib/content.ts`; invalidate that key after every admin change. Why: the admin adds and removes it from `/admin` without code changes.
+- Admin writes run in the browser client (`src/lib/admin-content.ts`) and are enforced by RLS with `has_role(..., 'admin')`; never gate admin access in UI code alone. Rules for admin input live in `src/lib/admin.schema.ts`.
+- Admin-uploaded photos go to the private `site-photos` bucket and are served by `/api/public/photos/$` (public buckets are blocked in this workspace).
 - Site-specific building blocks live in `src/components/site/`; `src/components/ui/` stays generic shadcn.
 - Form validation schemas live in `src/lib/forms.schema.ts` and are shared by the form components and the server functions in `src/lib/forms.functions.ts`. Why: one set of rules for browser and server.

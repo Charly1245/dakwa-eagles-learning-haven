@@ -8,6 +8,13 @@
       "when": 1797630250489,
       "tag": "0000_create_form_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797663629560,
+      "tag": "0001_admin_managed_content",
+      "breakpoints": true
     }
   ]
 }

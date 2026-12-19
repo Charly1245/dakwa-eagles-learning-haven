@@ -1,5 +1,5 @@
 // All school photographs used on the website live here.
-// To add a photo: upload it, add its pointer import below, then add an entry to `galleryItems`.
+// These are the fixed photos used in page banners and sections. Gallery photos are managed in the Admin area.
 import primaryGroup from "@/assets/primary-pupils-group.jpg.asset.json";
 import nurseryGroup from "@/assets/nursery-pupils-group.jpg.asset.json";
 import secondaryStudents from "@/assets/secondary-students.jpg.asset.json";
@@ -65,24 +65,14 @@ export const photos = {
   },
 } satisfies Record<string, Photo>;
 
+// Categories the admin can file a gallery photo under. Gallery photos themselves are
+// added and removed in the Admin area.
 export const galleryCategories = [
   "Campus Life",
+  "Class Activities",
+  "Learning Sessions",
   "School Events",
+  "Cultural Programmes",
   "Excursions",
   "Sports & Play",
 ] as const;
-
-export type GalleryCategory = (typeof galleryCategories)[number];
-
-export type GalleryItem = Photo & { id: string; caption: string; category: GalleryCategory };
-
-export const galleryItems: GalleryItem[] = [
-  { id: "primary-group", ...photos.primaryGroup, caption: "Our primary pupils", category: "Campus Life" },
-  { id: "excursion-horse", ...photos.excursionHorse, caption: "A gentle new friend on excursion day", category: "Excursions" },
-  { id: "secondary-students", ...photos.secondaryStudents, caption: "Secondary students in uniform", category: "Campus Life" },
-  { id: "climbing-boy", ...photos.climbingBoy, caption: "Confidence on the climbing frame", category: "Sports & Play" },
-  { id: "nursery-group", ...photos.nurseryGroup, caption: "Our younger pupils together", category: "Campus Life" },
-  { id: "excursion-playground", ...photos.excursionPlayground, caption: "Adventure at the park", category: "Excursions" },
-  { id: "school-community", ...photos.schoolCommunity, caption: "Students and staff together", category: "School Events" },
-  { id: "climbing-friends", ...photos.climbingFriends, caption: "Friends at play", category: "Sports & Play" },
-];

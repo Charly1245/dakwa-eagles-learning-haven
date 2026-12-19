@@ -18,14 +18,7 @@ export function Header() {
             <MapPin className="size-3.5 shrink-0 text-gold" aria-hidden />
             {school.addressLines.join(" ")}
           </p>
-          <p className="truncate font-display italic text-gold md:hidden">“{school.motto}”</p>
-          <a
-            href={school.phoneHref}
-            className="flex shrink-0 items-center gap-2 font-semibold transition-colors hover:text-gold"
-          >
-            <Phone className="size-3.5 text-gold" aria-hidden />
-            {school.phoneDisplay}
-          </a>
+          <p className="mx-auto truncate font-display italic text-gold md:mx-0">“{school.motto}”</p>
         </div>
       </div>
 
