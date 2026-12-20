@@ -26,7 +26,7 @@ const copy: Record<Mode, { title: string; intro: string; button: string }> = {
   signin: { title: "Admin Sign In", intro: "For the school's website administrator only.", button: "Sign in" },
   signup: {
     title: "Create the Admin Account",
-    intro: "One-time setup. Use the school's email address and choose a password.",
+    intro: "One-time setup. Use the admin email address and choose a password.",
     button: "Create account",
   },
   forgot: {
@@ -78,7 +78,7 @@ function AuthPage() {
         }
         void navigate({ to: "/admin", replace: true });
       } else if (mode === "signup") {
-        if (address !== school.email) return setError("Only the school's admin email can create an account.");
+        if (address !== school.adminEmail) return setError("Only the school's admin email can create an account.");
         const checked = passwordSchema.safeParse(password);
         if (!checked.success) return setError(checked.error.issues[0]?.message ?? "Please choose a longer password.");
         const { data, error: err } = await supabase.auth.signUp({

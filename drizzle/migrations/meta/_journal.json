@@ -15,6 +15,13 @@
       "when": 1797663629560,
       "tag": "0001_admin_managed_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797801925589,
+      "tag": "0002_change_admin_email",
+      "breakpoints": true
     }
   ]
 }
